@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+pydantic
+openai
+python-docx
+pdfminer.six
+python-dotenv
+stripe
+reportlab
+requests
+beautifulsoup4
+readability-lxml
+lxml
+docxtpl

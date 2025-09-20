@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class='card'><h2>Preis: $29 einmalig</h2>
+{% if stripe_pk %}<form action='/checkout' method='post'><button>Kaufen</button></form>{% else %}<p>Noch im Free-Modus.</p>{% endif %}
+</div>{% endblock %}

@@ -1,0 +1,29 @@
+<div class="grid">
+  {% if pitch %}
+  <div class="card">
+    <h3 style="margin-top:0">🎤 Pitch (60–90 Sek.)</h3>
+    <pre>{{ pitch }}</pre>
+  </div>
+  {% endif %}
+
+  {% if qas %}
+  <div class="card">
+    <h3 style="margin-top:0">❓ Interviewfragen & Antwortvorschläge</h3>
+    <pre>{{ qas }}</pre>
+  </div>
+  {% endif %}
+
+  {% if company_questions %}
+  <div class="card">
+    <h3 style="margin-top:0">🙋 Rückfragen an das Unternehmen</h3>
+    <pre>{{ company_questions }}</pre>
+  </div>
+  {% endif %}
+
+  {% if risk %}
+  <div class="card">
+    <h3 style="margin-top:0">⚠️ Risiko-/Kritikfragen & entwaffnende Antworten</h3>
+    <pre>{{ risk }}</pre>
+  </div>
+  {% endif %}
+</div>

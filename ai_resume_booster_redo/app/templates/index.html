@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero -->
+<div class="hero-wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-kicker">Persönlicher Bewerbungscoach</div>
+      <h1>Deine Bewerbung. Dein Vorteil.</h1>
+      <div class="subtitle">Lebenslauf, Anschreiben, LinkedIn & Interview – schnell, professionell und auf dich zugeschnitten.</div>
+      <div style="display:flex;gap:12px;margin-top:16px">
+        <a href="#generator" class="cta">Jetzt starten</a>
+        <a href="/tools/application" class="cta ghost">Mehr Funktionen</a>
+      </div>
+    </div>
+    <div class="hero-panels">
+      <div class="panel">
+        <span class="tag">Lebenslauf</span>
+        <div class="small">Auf jede Stelle abgestimmt</div>
+      </div>
+      <div class="panel">
+        <span class="tag">Anschreiben</span>
+        <div class="small">In deinem Ton, professionell</div>
+      </div>
+      <div class="panel">
+        <span class="tag">LinkedIn-Update</span>
+        <div class="small">Mehr Sichtbarkeit für Recruiter</div>
+      </div>
+      <div class="panel">
+        <span class="tag">Interviewfragen</span>
+        <div class="small">Üben mit starken Antworten</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Features -->
+<div class="section">
+  <h2>Alles für deinen nächsten Karriereschritt</h2>
+  <div class="features">
+    <div class="card">
+      <div class="icon"></div>
+      <h3>Lebenslauf anpassen</h3>
+      <p>Erkennbare Passung zur Anzeige – ohne deine Persönlichkeit zu verlieren.</p>
+    </div>
+    <div class="card">
+      <div class="icon"></div>
+      <h3>Anschreiben erstellen</h3>
+      <p>Präzise, professionell, auf die Rolle abgestimmt – in Minuten.</p>
+    </div>
+    <div class="card">
+      <div class="icon"></div>
+      <h3>LinkedIn optimieren</h3>
+      <p>Profil-Update & Summary, die Recruiter sofort verstehen.</p>
+    </div>
+    <div class="card">
+      <div class="icon"></div>
+      <h3>Interview-Coach</h3>
+      <p>Typische Fragen + starke Antwortvorschläge als Trainingsbasis.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonial -->
+<div class="section testi">
+  <div class="card">
+    <h3>„Bewerben war noch nie so stressfrei.“</h3>
+    <p class="quote">„Die Unterlagen klingen endlich nach mir – und treffen gleichzeitig genau die Sprache der Unternehmen.“</p>
+    <div class="small">– Anna K., Marketing</div>
+  </div>
+  <div class="card">
+    <h3>Weniger Aufwand, mehr Treffer</h3>
+    <p>Unsere Plattform unterstützt dich wie ein Coach: strukturiert, persönlich, fokussiert auf Ergebnisse.</p>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="section">
+  <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+    <div>
+      <h3>Bereit für deine nächste Chance?</h3>
+      <div class="small">Starte jetzt – kostenlos ausprobieren.</div>
+    </div>
+    <a href="#generator" class="cta">Loslegen</a>
+  </div>
+</div>
+
+<!-- Dein Generator (unverändert funktionsfähig) -->
+<a id="generator"></a>
+<h2>Lebenslauf & Anschreiben generieren</h2>
+<div class="card">
+  <form hx-post="/generate" hx-target="#results" hx-swap="innerHTML" enctype="multipart/form-data" class="stack">
+    <div class="grid grid-2">
+      <div class="stack">
+        <label>Lebenslauf als Text</label>
+        <textarea name="resume_text" placeholder="Lebenslauf hier einfügen …"></textarea>
+        <div class="small">Oder LinkedIn-PDF/DOCX hochladen:</div>
+        <input type="file" name="linkedin_file" accept=".pdf,.docx">
+      </div>
+      <div class="stack">
+        <label>Jobanzeige als Text</label>
+        <textarea name="job_text" placeholder="Jobanzeige hier einfügen …"></textarea>
+        <div class="small">Oder Job-URL einfügen (die Seite wird ausgelesen):</div>
+        <input type="url" name="job_url" placeholder="https://…">
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="stack">
+        <label>Ausgabe-Länge</label>
+        <select name="length">
+          <option value="auto">Automatisch</option>
+          <option value="one_page">1 Seite</option>
+          <option value="two_pages">2 Seiten</option>
+        </select>
+      </div>
+      <div class="stack">
+        <label>Optionale DOCX-Vorlage (Template)</label>
+        <input type="file" name="template_docx" accept=".docx">
+        <div class="small">Platzhalter in der Vorlage: <code>{{'{{CONTENT}}'}}</code></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:12px">
+      <button type="submit" class="cta">Generieren</button>
+    </div>
+  </form>
+</div>
+
+<div class="section" id="results"></div>
+
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="hero-wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-kicker">Interview-Coach</div>
+      <h1>Trainiere starke Antworten.</h1>
+      <div class="subtitle">Wähle, was du brauchst – Pitch, Q&A, Rückfragen oder Risiko-Fragen – fein abgestimmt auf Profil & Rolle.</div>
+      <a href="#interview_form" class="cta">Jetzt starten</a>
+    </div>
+    <div class="hero-panels">
+      <div class="panel"><span class="tag">Pitch</span><div class="small">60–90 Sek.</div></div>
+      <div class="panel"><span class="tag">Q&A</span><div class="small">STAR-Logik</div></div>
+      <div class="panel"><span class="tag">Rückfragen</span><div class="small">smart & präzise</div></div>
+      <div class="panel"><span class="tag">Risiken</span><div class="small">souverän antworten</div></div>
+    </div>
+  </div>
+</div>
+
+<a id="interview_form"></a>
+<div class="section">
+  <h2>Interview-Set konfigurieren</h2>
+  <div class="card">
+    <form
+      hx-post="/interview-generate"
+      hx-target="#interview_results"
+      hx-swap="innerHTML"
+      hx-indicator=".spinner"
+      hx-disabled-elt="button[type=submit]"
+      enctype="multipart/form-data"
+      class="stack"
+    >
+
+      <!-- Modus-Auswahl -->
+      <div class="segment">
+        <label class="seg-item">
+          <input type="checkbox" name="gen_pitch" checked>
+          <span>🎤 Pitch</span>
+        </label>
+        <label class="seg-item">
+          <input type="checkbox" name="gen_qas" checked>
+          <span>❓ Q&A</span>
+        </label>
+        <label class="seg-item">
+          <input type="checkbox" name="gen_company_questions">
+          <span>🙋 Rückfragen</span>
+        </label>
+        <label class="seg-item">
+          <input type="checkbox" name="gen_risk">
+          <span>⚠️ Risiko-Fragen</span>
+        </label>
+      </div>
+
+      <!-- Feintuning -->
+      <div class="grid grid-3">
+        <div class="stack">
+          <label>Seniorität</label>
+          <select name="level">
+            <option value="auto" selected>Automatisch</option>
+            <option value="junior">Junior</option>
+            <option value="mid">Professional</option>
+            <option value="senior">Senior</option>
+            <option value="lead">Lead/Head</option>
+          </select>
+        </div>
+        <div class="stack">
+          <label>Tonalität</label>
+          <select name="tone">
+            <option value="freundlich-professionell" selected>freundlich-professionell</option>
+            <option value="selbstbewusst">selbstbewusst</option>
+            <option value="locker">locker</option>
+            <option value="konservativ">konservativ</option>
+          </select>
+        </div>
+        <div class="stack">
+          <label>Sprache</label>
+          <select name="language">
+            <option value="de" selected>Deutsch</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="stack">
+          <label>Anzahl Q&A</label>
+          <select name="count_qas">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+        <div class="stack">
+          <label>Antwort-Stil</label>
+          <select name="answer_style">
+            <option value="bullet" selected>Stichpunkte (STAR)</option>
+            <option value="short">Kurzformulierungen</option>
+            <option value="paragraph">Absätze (kurz)</option>
+          </select>
+        </div>
+        <div class="stack">
+          <label>Ausgabe-Länge</label>
+          <select name="length">
+            <option value="auto" selected>Automatisch</option>
+            <option value="compact">Kompakt</option>
+            <option value="detailed">Ausführlich</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Inhalte -->
+      <div class="grid grid-2">
+        <div class="stack">
+          <label>Lebenslauf als Text</label>
+          <textarea name="resume_text" placeholder="Lebenslauf hier einfügen …"></textarea>
+          <div class="small">Oder LinkedIn-PDF/DOCX hochladen:</div>
+          <input type="file" name="linkedin_file" accept=".pdf,.docx">
+        </div>
+        <div class="stack">
+          <label>Jobanzeige als Text</label>
+          <textarea name="job_text" placeholder="Jobanzeige hier einfügen …"></textarea>
+          <div class="small">Oder Job-URL einfügen (die Seite wird ausgelesen):</div>
+          <input type="url" name="job_url" placeholder="https://…">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:flex-end;align-items:center">
+        <div class="spinner" aria-busy="true" style="display:none"></div>
+        <button class="cta" type="submit">Generieren</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="interview_results" class="section"></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<div class='card'>
+<h2>Lebenslauf + Jobanzeige hochladen</h2>
+<form hx-post='/generate' hx-target='#results' hx-swap='innerHTML'>
+<textarea name='resume_text' rows='8' placeholder='Lebenslauf hier einfügen'></textarea>
+<textarea name='job_text' rows='8' placeholder='Jobanzeige hier einfügen'></textarea>
+<select name='length'><option value='auto'>Automatisch</option><option value='one_page'>1 Seite</option><option value='two_pages'>2 Seiten</option></select>
+<button type='submit'>Generieren</button>
+</form></div>
+<div id='results'></div>
+{% endblock %}

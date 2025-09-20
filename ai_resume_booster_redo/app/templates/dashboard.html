@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-kicker">Dashboard</div>
+      <h1>Alles an einem Ort.</h1>
+      <div class="subtitle">Schneller Zugriff auf Bewerbung, Interview-Coach & Exporte.</div>
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <a class="cta" href="/tools/application">Bewerbung</a>
+        <a class="cta ghost" href="/tools/interview">Interview-Coach</a>
+      </div>
+    </div>
+    <div class="hero-panels">
+      <div class="panel"><span class="tag">Status</span><div class="small">Prototyp ohne Speicherung</div></div>
+      <div class="panel"><span class="tag">Exports</span><div class="small">DOCX & PDF</div></div>
+      <div class="panel"><span class="tag">Nächste Schritte</span><div class="small">Login & Historie</div></div>
+      <div class="panel"><span class="tag">Design</span><div class="small">Liquid Glass</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <h3>Hinweis</h3>
+    <p class="small">In dieser Version werden Ergebnisse noch nicht dauerhaft gespeichert. Exporte sind über die Ergebnis-Seiten möglich.</p>
+  </div>
+</div>
+{% endblock %}

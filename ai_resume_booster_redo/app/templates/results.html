@@ -1,0 +1,50 @@
+<div class="grid grid-2">
+  <div class="card">
+    <h3 style="margin-top:0">Angepasster Lebenslauf</h3>
+    <pre>{{ resume_out }}</pre>
+    <div class="spacer"></div>
+    <div class="grid">
+      <form method="post" action="/download/docx">
+        <input type="hidden" name="content" value="{{ resume_out | replace('\n','&#10;') }}">
+        <input type="hidden" name="filename" value="Tailored_Resume.docx">
+        <button type="submit">⬇️ Als Word (DOCX)</button>
+      </form>
+      <form method="post" action="/download/pdf">
+        <input type="hidden" name="content" value="{{ resume_out | replace('\n','&#10;') }}">
+        <input type="hidden" name="filename" value="Tailored_Resume.pdf">
+        <button type="submit">⬇️ Als PDF</button>
+      </form>
+      {% if resume_template_available %}
+      <form method="post" action="/download/template-docx">
+        <input type="hidden" name="content" value="{{ resume_out | replace('\n','&#10;') }}">
+        <input type="hidden" name="filename" value="Tailored_Resume_Template.docx">
+        <button type="submit">⬇️ In deine DOCX-Vorlage</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Anschreiben</h3>
+    <pre>{{ cover_out }}</pre>
+    <div class="spacer"></div>
+    <div class="grid">
+      <form method="post" action="/download/docx">
+        <input type="hidden" name="content" value="{{ cover_out | replace('\n','&#10;') }}">
+        <input type="hidden" name="filename" value="Cover_Letter.docx">
+        <button type="submit">⬇️ Als Word (DOCX)</button>
+      </form>
+      <form method="post" action="/download/pdf">
+        <input type="hidden" name="content" value="{{ cover_out | replace('\n','&#10;') }}">
+        <input type="hidden" name="filename" value="Cover_Letter.pdf">
+        <button type="submit">⬇️ Als PDF</button>
+      </form>
+      {% if cover_template_available %}
+      <form method="post" action="/download/template-docx">
+        <input type="hidden" name="content" value="{{ cover_out | replace('\n','&#10;') }}">
+        <input type="hidden" name="filename" value="Cover_Letter_Template.docx">
+        <button type="submit">⬇️ In deine DOCX-Vorlage</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>

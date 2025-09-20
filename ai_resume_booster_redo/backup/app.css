@@ -1,0 +1,159 @@
+/* ========= Liquid Glass / Apple-style theme ========= */
+:root{
+  --bg1: #c8b6ff;       /* lavender */
+  --bg2: #ffd6e0;       /* pink mist */
+  --bg3: #b3e5fc;       /* baby blue */
+  --glass: rgba(255,255,255,.28);
+  --glass-strong: rgba(255,255,255,.45);
+  --border: rgba(255,255,255,.45);
+  --hairline: rgba(255,255,255,.28);
+  --shadow: 0 20px 60px rgba(60, 60, 90, .20);
+  --radius-xl: 28px;
+  --radius-md: 18px;
+  --text: rgba(20,22,28,.92);
+  --text-muted: rgba(20,22,28,.66);
+  --brand: #5b8dff;
+  --brand-press: #356dff;
+}
+
+/* System font stack with San Francisco on Apple devices */
+html,body{
+  height:100%;
+  margin:0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body{
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+               Segoe UI, Roboto, Inter, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  /* soft gradient field */
+  background:
+    radial-gradient(1200px 700px at 12% 8%, var(--bg1) 0%, transparent 60%),
+    radial-gradient(1200px 700px at 85% 0%, var(--bg2) 0%, transparent 60%),
+    radial-gradient(900px 600px  at 70% 90%, var(--bg3) 0%, transparent 70%),
+    linear-gradient(180deg, #e9e6ff 0%, #f6edf5 50%, #f7fbff 100%);
+  background-attachment: fixed;
+}
+
+/* Layout container */
+.container{
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+/* Top-level glass panel */
+.panel{
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+/* Chrome-less header links */
+.nav{
+  display:flex; align-items:center; gap:18px;
+  margin: 8px 0 22px;
+}
+.nav a{
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav a:hover{ color: var(--text); }
+
+/* Hero */
+h1{
+  margin: 0 0 6px;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.subtitle{
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 22px;
+}
+
+/* Inner glass card (form) */
+.card{
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--hairline);
+  background: var(--glass-strong);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+/* Fields */
+label{
+  display:block; font-weight:600; margin-bottom:8px;
+}
+input, textarea, select{
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255,255,255,.66);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  outline: none;
+  transition: box-shadow .15s ease, transform .05s ease;
+}
+textarea{ resize: vertical; min-height: 150px; }
+input:focus, textarea:focus, select:focus{
+  box-shadow: 0 0 0 6px rgba(91,141,255,.22);
+}
+
+/* Buttons */
+button{
+  appearance: none; border: none; cursor: pointer;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #6ea1ff, #4f8bff);
+  color: white; font-weight: 700;
+  box-shadow: 0 8px 20px rgba(79,139,255,.36), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .06s ease, filter .15s ease, box-shadow .2s ease;
+}
+button:hover{ filter: brightness(1.02); }
+button:active{
+  transform: translateY(1px);
+  background: linear-gradient(180deg, var(--brand-press), #2f63ff);
+}
+
+/* Grid */
+.grid{ display: grid; gap: 18px; }
+.grid-2{ grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px){ .grid-2{ grid-template-columns: 1fr; } }
+
+/* Pre (results) */
+pre{
+  margin:0; white-space: pre-wrap; word-wrap: break-word;
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+/* Tiny detail for select arrow on WebKit */
+select{
+  -webkit-appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(20,22,28,.35) 50%),
+    linear-gradient(135deg, rgba(20,22,28,.35) 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) calc(50% - 3px),
+    calc(100% - 16px) calc(50% - 3px);
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 44px;
+}
+
+/* Small text */
+.small{ color: var(--text-muted); font-size: 13px; }
+.spacer{ height: 16px; }
